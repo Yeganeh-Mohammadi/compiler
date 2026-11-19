@@ -1,0 +1,4 @@
+x: integer = 5@;
+s: string = "unterminated
+y: integer = 10;
+/* never closed

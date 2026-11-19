@@ -1,0 +1,22 @@
+// Showcase for the syntax highlighter
+/* A C-style comment
+   spanning two lines */
+puts: function void ( s: string );
+
+square: function integer ( x: integer ) = {
+    return x ^ 2;
+}
+
+main: function integer () = {
+    count: integer = 10;
+    letter: char = 'q';
+    flag: boolean = true;
+    name: string = "hello\n";
+    numbers: array [3] integer = {1, 2, 3};
+    i: integer;
+    for ( i = 0; i < 3; i++ ) {
+        if (numbers[i] >= 2 && flag) print "big: ", square(numbers[i]), "\n";
+        else puts(name);
+    }
+    return 0;
+}
