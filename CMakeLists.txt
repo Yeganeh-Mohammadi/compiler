@@ -11,7 +11,8 @@ add_compile_options(-Wall -Wextra)
 add_library(minorb_lib
   src/lexer/lexer.cpp
   src/ast/ast_printer.cpp
-  src/parser/parser.cpp)
+  src/parser/parser.cpp
+  src/highlighter/highlighter.cpp)
 target_include_directories(minorb_lib PUBLIC src)
 
 add_executable(minorb src/main.cpp)
@@ -25,3 +26,7 @@ add_test(NAME lexer_tests COMMAND lexer_tests)
 add_executable(parser_tests tests/parser_tests.cpp)
 target_link_libraries(parser_tests minorb_lib)
 add_test(NAME parser_tests COMMAND parser_tests)
+
+add_executable(highlighter_tests tests/highlighter_tests.cpp)
+target_link_libraries(highlighter_tests minorb_lib)
+add_test(NAME highlighter_tests COMMAND highlighter_tests)
