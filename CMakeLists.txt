@@ -8,7 +8,10 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 add_compile_options(-Wall -Wextra)
 
-add_library(minorb_lib src/lexer/lexer.cpp)
+add_library(minorb_lib
+  src/lexer/lexer.cpp
+  src/ast/ast_printer.cpp
+  src/parser/parser.cpp)
 target_include_directories(minorb_lib PUBLIC src)
 
 add_executable(minorb src/main.cpp)
@@ -18,3 +21,7 @@ enable_testing()
 add_executable(lexer_tests tests/lexer_tests.cpp)
 target_link_libraries(lexer_tests minorb_lib)
 add_test(NAME lexer_tests COMMAND lexer_tests)
+
+add_executable(parser_tests tests/parser_tests.cpp)
+target_link_libraries(parser_tests minorb_lib)
+add_test(NAME parser_tests COMMAND parser_tests)
