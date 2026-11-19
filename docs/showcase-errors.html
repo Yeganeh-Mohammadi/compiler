@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tests/invalid/highlight_errors.bm</title>
+<style>
+  body  { margin: 0; background: #1e1e1e; color: #d4d4d4; }
+  pre   { margin: 0; padding: 1.5rem; overflow-x: auto; direction: ltr; text-align: left;
+          font-family: Consolas, 'Courier New', monospace; font-size: 15px; line-height: 1.5; }
+  .kw   { color: #569cd6; font-weight: bold; }      /* کلمات کلیدی */
+  .ty   { color: #4ec9b0; }                          /* نام نوع‌ها */
+  .var  { color: #ffffff; }                          /* متغیرها */
+  .fn   { color: #e5c07b; }                          /* نام توابع */
+  .num  { color: #ff9e4a; }                          /* عدد و boolean */
+  .str  { color: #6a9955; }                          /* رشته و کاراکتر */
+  .op   { color: #b0b0b0; }                          /* عملگرها */
+  .pn   { color: #d4d4d4; }                          /* جداکننده‌ها */
+  .cmt  { color: #7a7a7a; font-style: italic; }      /* توضیحات */
+  .err  { color: #f44747; text-decoration: underline wavy #f44747; }  /* خطا */
+</style>
+</head>
+<body>
+<pre><code><span class="var">x</span><span class="pn">:</span> <span class="ty">integer</span> <span class="op">=</span> <span class="num">5</span><span class="err">@</span><span class="pn">;</span>
+<span class="var">s</span><span class="pn">:</span> <span class="ty">string</span> <span class="op">=</span> <span class="err">&quot;unterminated</span>
+<span class="var">y</span><span class="pn">:</span> <span class="ty">integer</span> <span class="op">=</span> <span class="num">10</span><span class="pn">;</span>
+<span class="err">/* never closed
+</span></code></pre>
+</body>
+</html>

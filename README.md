@@ -9,7 +9,10 @@ cmake -S . -B build
 cmake --build build
 ./build/lexer_tests            # تست‌های لکسر
 ./build/parser_tests           # تست‌های parser
+./build/highlighter_tests      # تست‌های رنگ‌آمیزی
 ./build/minorb tests/valid/factorial.bm --ast
+./build/minorb tests/valid/showcase.bm --highlight
+./build/minorb tests/valid/showcase.bm --html -o out.html
 ```
 
 ## وضعیت
@@ -18,6 +21,6 @@ cmake --build build
 - [x] گرامر EBNF
 - [x] Parser و AST
 - [x] بازیابی خطای نحوی
-- [ ] رنگ‌آمیزی (ANSI و HTML)
+- [x] رنگ‌آمیزی (ANSI و HTML)
 
 مستندات در پوشهٔ `docs/`.
