@@ -1,0 +1,11 @@
+x: integer = ;
+y: integer = 42;
+f: function integer ( n: integer ) = {
+    z: integer = ;
+    if (n > 0 {
+        return n;
+    }
+    print "ok", n;
+    return 1 +;
+}
+w: integer = 7;
