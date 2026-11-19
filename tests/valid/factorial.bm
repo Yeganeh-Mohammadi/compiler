@@ -1,0 +1,11 @@
+// factorial in B-Minor
+factorial: function integer ( n: integer ) = {
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+}
+
+main: function integer () = {
+    x: integer = 10;
+    print "factorial = ", factorial(x), "\n";
+    return 0;
+}
