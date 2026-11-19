@@ -133,6 +133,11 @@ int main() {
     check("lexer error does not cascade into parser errors", "x: integer = 5@;\ny: integer = 1;",
           "(Program (VarDecl x (Type integer) (IntLiteral 5)) (VarDecl y (Type integer) "
           "(IntLiteral 1)))", 1);
+    check("unterminated string does not drop the next declaration",
+          "s: string = \"abc\ny: integer = 10;",
+          "(Program (VarDecl y (Type integer) (IntLiteral 10)))", 1);
+    check("invalid char at top level reports only the lexical error", "@\nx: integer;",
+          "(Program (VarDecl x (Type integer)))", 1);
     check("missing ')' before '{' does not cascade",
           "g: function void () = { if (a > 0 { return; } x = 1; }",
           "(Program (FuncDecl g (Type void) (ParamList) (Block (Error) (ExprStmt (AssignExpr = "

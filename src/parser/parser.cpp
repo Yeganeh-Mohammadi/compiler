@@ -8,9 +8,7 @@ namespace minorb {
 
 Parser::Parser(std::vector<Token> tokens, Diagnostics& diag) : diag_(diag) {
     for (auto& t : tokens) {
-        if (t.type == TokenType::LineComment || t.type == TokenType::BlockComment ||
-            t.type == TokenType::Invalid)
-            continue;
+        if (t.type == TokenType::LineComment || t.type == TokenType::BlockComment) continue;
         toks_.push_back(std::move(t));
     }
     if (toks_.empty() || toks_.back().type != TokenType::Eof) {
@@ -64,16 +62,22 @@ std::string Parser::describe(const Token& t) {
 }
 
 void Parser::fail(const std::string& msg) {
-    diag_.error(peek().loc, msg);
+    // اگر توکن فعلی یا توکن قبلی INVALID باشد، علت واقعی خطای لغوی است که لکسر
+    // قبلاً گزارش کرده؛ خطای نحوی زنجیره‌ای تکراری گزارش نمی‌شود
+    bool lexicalCause = peek().type == TokenType::Invalid ||
+                        (pos_ > 0 && toks_[pos_ - 1].type == TokenType::Invalid);
+    if (!lexicalCause) diag_.error(peek().loc, msg);
     throw ParseError{};
 }
 
 Token Parser::expectSym(const char* s, const std::string& context) {
+    while (peek().type == TokenType::Invalid) advance();  // قبلاً توسط لکسر گزارش شده
     if (checkSym(s)) return advance();
     fail(std::string("expected '") + s + "' " + context + ", got " + describe(peek()));
 }
 
 Token Parser::expectIdent(const std::string& context) {
+    while (peek().type == TokenType::Invalid) advance();
     if (peek().type == TokenType::Identifier) return advance();
     fail("expected identifier " + context + ", got " + describe(peek()));
 }
@@ -480,6 +484,10 @@ NodePtr Parser::parsePrimary() {
         case TokenType::BoolLiteral: {
             Token k = advance();
             return make(NodeKind::BoolLiteral, k.lexeme, k.loc);
+        }
+        case TokenType::Invalid: {
+            Token bad = advance();  // خطایش قبلاً توسط لکسر گزارش شده است
+            return make(NodeKind::Error, bad.lexeme, bad.loc);
         }
         default:
             break;
