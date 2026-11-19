@@ -7,16 +7,17 @@
 ```
 cmake -S . -B build
 cmake --build build
-./build/lexer_tests            # تست‌های واحد
-./build/minorb tests/valid/factorial.bm
+./build/lexer_tests            # تست‌های لکسر
+./build/parser_tests           # تست‌های parser
+./build/minorb tests/valid/factorial.bm --ast
 ```
 
 ## وضعیت
 
 - [x] تحلیلگر لغوی + تست
-- [ ] گرامر EBNF
-- [ ] Parser و AST
-- [ ] بازیابی خطای نحوی
+- [x] گرامر EBNF
+- [x] Parser و AST
+- [x] بازیابی خطای نحوی
 - [ ] رنگ‌آمیزی (ANSI و HTML)
 
 مستندات در پوشهٔ `docs/`.
